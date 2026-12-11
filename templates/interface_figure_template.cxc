@@ -1,0 +1,40 @@
+# ChimeraX template: copy, then replace ALL_CAPS placeholders before running.
+# Open this file after setting MODEL_PDB and (optional) MODEL_MAP below.
+close all
+open "PATH/TO/COMPLEX.pdb"
+# open "PATH/TO/DENSITY_MAP.mrc"
+
+set bgColor white
+lighting soft
+graphics silhouettes true width 3 color black
+cartoon style width 1.5 thickness 0.8
+
+# Overall context: edit chain groups and colors.
+hide #1 atoms
+show #1 cartoons
+color #1/ANTIBODY_CHAINS #F4A261
+color #1/ANTIGEN_CHAIN_1 #6542B8
+color #1/ANTIGEN_CHAIN_2 #86C995
+
+# Detail layer: reopen the PDB if you want independent stick representation.
+open "PATH/TO/COMPLEX.pdb"
+hide #2 cartoons
+hide #2 atoms
+show #2/ANTIBODY_CHAIN:AB_RESIDUES atoms
+show #2/ANTIGEN_CHAIN:AG_RESIDUES atoms
+style #2/ANTIBODY_CHAIN:AB_RESIDUES stick
+style #2/ANTIGEN_CHAIN:AG_RESIDUES stick
+size #2 stickRadius 0.30
+color #2/ANTIBODY_CHAIN:AB_RESIDUES #F4A261
+color #2/ANTIGEN_CHAIN:AG_RESIDUES #6542B8
+color #2@N* blue
+color #2@O* red
+color #2@S* yellow
+
+# Optional labels. Duplicate lines for a small, curated set of hotspots only.
+# label #2/ANTIBODY_CHAIN:RESIDUE residues text "R54" color #7A3E00 size 28
+# label #2/ANTIGEN_CHAIN:RESIDUE residues text "D216" color #3A235A size 28
+
+view (#2/ANTIBODY_CHAIN:AB_RESIDUES | #2/ANTIGEN_CHAIN:AG_RESIDUES)
+zoom 1.25
+save "results/figure_name.png" width 2400 height 2000 supersample 3

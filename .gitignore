@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local structure inputs, sessions, maps, and generated results
+data/*
+!data/.gitkeep
+results/*
+!results/.gitkeep
+*.cxs
+*.pdb
+*.pdb.gz
+*.ent
+*.cif
+*.mmcif
+*.mrc
+*.map
+
+# Editor / OS
+.vscode/
+.DS_Store
