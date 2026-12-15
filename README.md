@@ -2,8 +2,6 @@
 
 从抗原–抗体复合物 PDB 开始，完成界面接触筛选、残基对汇总、CDR/paratope 映射、hotspot 候选筛选和 ChimeraX 可视化的可重复工作流。
 
-> 本仓库提供通用脚本、模板和方法说明，不包含特定研究项目的 PDB、密度图、分析结果或出版图件。上传数据前请确认公开权限，并检查是否含未发表或受限信息。
-
 ## 分析流程
 
 ```text
@@ -33,7 +31,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 
-# 示例：A、B 是抗原链；E、G 是抗体链；4.0 Å 是初筛阈值
+# 示例：A、B 是抗原链；E、G 是抗体链；4.0 Å 是阈值
 python src/01_find_contacts.py data/my_complex.pdb \
   --antigen-chains AB --antibody-chains EG --cutoff 4.0 \
   --outdir results/my_complex
@@ -69,9 +67,8 @@ results/             本地输出目录（默认忽略）
 
 ## 适用范围与限制
 
-- 当前接触脚本面向 PDB 格式蛋白质复合物，不支持 mmCIF、配体介导界面或自动生物学组装生成。
-- 相互作用标签由原子名称、残基类型和距离规则启发式生成；请在 ChimeraX 或专门分析工具中核验几何。
-- hotspot 是综合证据支持的候选位点，需结合序列保守性、结构质量、溶剂可及性、独立计算或突变/结合实验评估。
+- 当前接触脚本面向 PDB 格式蛋白质复合物。
+- hotspot 是候选位点，需结合序列保守性、结构质量、溶剂可及性或突变/结合实验评估。
 - 比较不同复合物时统一输入结构处理、链定义、截断值、编号方案和软件版本。
 
 ## 引用与许可

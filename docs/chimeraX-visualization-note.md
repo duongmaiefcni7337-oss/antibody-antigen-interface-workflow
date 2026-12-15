@@ -1,22 +1,6 @@
-# ChimeraX 分析操作笔记（按分析顺序整理）
-
-> **场景**：冷冻电镜密度图 + 原子模型的界面分析（`index: 2.1`，`文本: cryo`）
-> **注意**：原文混用了 Chimera 1.x 与 ChimeraX 语法（部分条目在原文 "Chimera" 小节下）。本笔记保留**原文写法**，另用 ⚠️ 标注需要按实际版本核对的条目，不擅自改写。
-
----
+# ChimeraX 分析操作笔记
 
 ## 0. 分析总览
-
-```mermaid
-flowchart TD
-    A["准备<br/>打开 PDB / map<br/>确认模型编号"] --> B["选择与命名<br/>sel / invert / rename"]
-    B --> C["显示与视角<br/>show sur·car·ato / view / preset"]
-    C --> D["模型整理<br/>split / combine / mmaker / morph / renumber"]
-    D --> E["结构分析<br/>interfaces / dssp / ss_type"]
-    E --> F["密度图处理<br/>volume level / color sample / mesh / 剪裁"]
-    F --> G["美化出图<br/>Side view / lighting / silhouettes / size"]
-    G --> H["输出<br/>save png·cxc / movie encode"]
-```
 
 | 阶段 | 目的 | 关键命令 |
 | --- | --- | --- |
